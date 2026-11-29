@@ -1,0 +1,45 @@
+app-id: com.nextlect.desktop
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: '25.08'
+command: nextlect
+separate-locales: false
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+modules:
+  - name: nextlect
+    buildsystem: simple
+    build-commands:
+      - install -d /app/electron /app/main
+      - cp -a electron/. /app/electron/
+      - install -Dm644 main.js package.json -t /app/main
+      - install -Dm755 nextlect.sh /app/bin/nextlect
+      - install -Dm644 com.nextlect.desktop.desktop -t /app/share/applications
+      - install -Dm644 com.nextlect.desktop.metainfo.xml -t /app/share/metainfo
+      - install -Dm644 com.nextlect.desktop.png -t /app/share/icons/hicolor/512x512/apps
+    sources:
+      - type: archive
+        url: https://github.com/electron/electron/releases/download/v45.5.0/electron-v45.5.0-linux-x64.zip
+        sha256: 36b44cd0c3d355ee74557bea2353e4539f96e1a09733a52a052bd093134a6142
+        dest: electron
+        strip-components: 0
+        only-arches: [x86_64]
+      - type: file
+        path: main.js
+      - type: file
+        path: package.json
+      - type: file
+        path: nextlect.sh
+      - type: file
+        path: com.nextlect.desktop.desktop
+      - type: file
+        path: com.nextlect.desktop.metainfo.xml
+      - type: file
+        path: com.nextlect.desktop.png

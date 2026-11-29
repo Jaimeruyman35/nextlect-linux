@@ -1,0 +1,7 @@
+{
+  "name": "nextlect-linux",
+  "version": "1.0.0",
+  "description": "NextLect: aplicación de escritorio para Linux",
+  "main": "main.js",
+  "license": "MIT"
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.nextlect.desktop</id>
+  <name>NextLect</name>
+  <summary>Analiza, traduce y resume contenidos con IA</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="com.nextlect">
+    <name>Jaime Ruyman</name>
+  </developer>
+  <url type="homepage">https://nextlect.com</url>
+  <url type="bugtracker">https://github.com/Jaimeruyman35/nextlect-linux/issues</url>
+  <description>
+    <p>NextLect es una aplicación de escritorio para nextlect.com. Permite analizar, traducir y resumir artículos web con IA, además de trabajar con PDF, audiolibros, Wikipedia, RSS y podcasts.</p>
+    <p>Esta aplicación abre el servicio en línea nextlect.com y necesita conexión a internet.</p>
+  </description>
+  <launchable type="desktop-id">com.nextlect.desktop.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/Jaimeruyman35/nextlect-linux/main/screenshots/principal.png</image>
+      <caption>Ventana principal de NextLect</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <provides><binary>nextlect</binary></provides>
+  <releases>
+    <release version="1.0.0" date="2026-11-29"/>
+  </releases>
+</component>
