@@ -1,0 +1,70 @@
+name: nextlect
+title: NextLect
+base: core24
+version: '1.0.0'
+summary: Read, translate and summarize articles, PDFs and texts with AI
+description: |
+  NextLect is the desktop app for nextlect.com. Paste a link, a text or a
+  document and the AI analyzes, translates and summarizes it in seconds.
+  It also works with PDF, audiobooks, Wikipedia, RSS, podcasts and radio,
+  and includes a voice interpreter and AI chat.
+
+  NextLect is available in English, Spanish, French, German, Portuguese
+  and Arabic. An internet connection is required.
+website: https://nextlect.com
+source-code: https://github.com/Jaimeruyman35/nextlect-linux
+issues: https://github.com/Jaimeruyman35/nextlect-linux/issues
+license: MIT
+icon: snap/gui/nextlect.png
+grade: stable
+confinement: strict
+platforms:
+  amd64:
+
+apps:
+  nextlect:
+    command: bin/nextlect
+    desktop: meta/gui/nextlect.desktop
+    extensions: [gnome]
+    plugs:
+      - network
+      - browser-support
+      - audio-playback
+      - audio-record
+      - camera
+      - home
+      - opengl
+      - unity7
+    environment:
+      TMPDIR: $XDG_RUNTIME_DIR
+
+parts:
+  electron:
+    plugin: dump
+    source: https://github.com/electron/electron/releases/download/v45.5.0/electron-v45.5.0-linux-x64.zip
+    source-checksum: sha256/36b44cd0c3d355ee74557bea2353e4539f96e1a09733a52a052bd093134a6142
+    organize:
+      '*': electron/
+    stage-packages:
+      - libnss3
+      - libnspr4
+      - libasound2t64
+      - libcups2t64
+      - libxss1
+      - libxshmfence1
+      - libgbm1
+    prime:
+      - -usr/share/doc
+      - -usr/share/man
+
+  nextlect:
+    plugin: dump
+    source: .
+    override-build: |
+      install -Dm644 main.js package.json -t $CRAFT_PART_INSTALL/app
+      install -d $CRAFT_PART_INSTALL/bin
+      cat > $CRAFT_PART_INSTALL/bin/nextlect <<'SH'
+      #!/bin/sh
+      exec "$SNAP/electron/electron" --no-sandbox "$SNAP/app" "$@"
+      SH
+      chmod 755 $CRAFT_PART_INSTALL/bin/nextlect

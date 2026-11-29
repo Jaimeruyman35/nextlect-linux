@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=NextLect
+Comment=Analiza, traduce y resume contenidos con IA
+Exec=nextlect %U
+Icon=${SNAP}/meta/gui/nextlect.png
+Categories=Education;Network;
+StartupWMClass=com.nextlect.desktop
+Terminal=false
