@@ -4,5 +4,27 @@
   "description": "NextLect: aplicación de escritorio para Linux",
   "main": "main.js",
   "license": "MIT",
-  "desktopName": "com.nextlect.desktop.desktop"
+  "desktopName": "com.nextlect.desktop.desktop",
+  "author": "Jaime Ruyman",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux AppImage --publish never"
+  },
+  "build": {
+    "appId": "com.nextlect.desktop",
+    "productName": "NextLect",
+    "artifactName": "NextLect-x86_64.AppImage",
+    "files": [
+      "main.js"
+    ],
+    "linux": {
+      "target": "AppImage",
+      "category": "Education",
+      "icon": "com.nextlect.desktop.png"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  }
 }
