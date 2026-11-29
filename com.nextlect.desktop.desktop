@@ -1,3 +1,4 @@
+#!/usr/bin/env xdg-open
 [Desktop Entry]
 Type=Application
 Name=NextLect
@@ -5,5 +6,5 @@ Comment=Analiza, traduce y resume contenidos con IA
 Exec=nextlect %U
 Icon=com.nextlect.desktop
 Categories=Education;Network;
-StartupWMClass=nextlect
+StartupWMClass=com.nextlect.desktop
 Terminal=false

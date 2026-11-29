@@ -3,5 +3,6 @@
   "version": "1.0.0",
   "description": "NextLect: aplicación de escritorio para Linux",
   "main": "main.js",
-  "license": "MIT"
+  "license": "MIT",
+  "desktopName": "com.nextlect.desktop.desktop"
 }
